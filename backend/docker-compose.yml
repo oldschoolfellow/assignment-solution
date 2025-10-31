@@ -1,0 +1,98 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ideasdb
+    volumes:
+      - ideasdb-data:/var/lib/postgresql/data
+    networks:
+      - idea-net
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: unless-stopped
+    networks:
+      - idea-net
+    ports:
+      - "6379:6379"
+
+  backend:
+    image: backend
+    container_name: idea-ranking-backend
+    restart: unless-stopped
+    depends_on:
+      - db
+      - redis
+      - ideas-service
+      - votes-service
+      - leaderboard-service
+    build: .
+    env_file: .env
+    environment:
+      IDEAS_SERVICE_URL: http://ideas-service:3002/graphql
+      VOTES_SERVICE_URL: http://votes-service:3003/graphql
+      LEADERBOARD_SERVICE_URL: http://leaderboard-service:3004/graphql
+    networks:
+      - idea-net
+    ports:
+      - "3000:3000"
+
+  ideas-service:
+    image: backend
+    container_name: ideas-service
+    restart: unless-stopped
+    command: ["node", "dist/services/ideas/main.js"]
+    env_file: .env
+    environment:
+      PORT: 3002
+    depends_on:
+      - db
+    networks:
+      - idea-net
+    ports:
+      - "3002:3002"
+
+  votes-service:
+    image: backend
+    container_name: votes-service
+    restart: unless-stopped
+    command: ["node", "dist/services/votes/main.js"]
+    env_file: .env
+    environment:
+      PORT: 3003
+    depends_on:
+      - db
+    networks:
+      - idea-net
+    ports:
+      - "3003:3003"
+
+  leaderboard-service:
+    image: backend
+    container_name: leaderboard-service
+    restart: unless-stopped
+    command: ["node", "dist/services/leaderboard/main.js"]
+    env_file: .env
+    environment:
+      PORT: 3004
+    depends_on:
+      - db
+      - redis
+    networks:
+      - idea-net
+    ports:
+      - "3004:3004"
+
+volumes:
+  ideasdb-data:
+
+networks:
+  idea-net:
+    driver: bridge

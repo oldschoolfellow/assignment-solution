@@ -1,0 +1,76 @@
+.leaderboard-page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+.details-vert-center {
+  display: flex;
+  align-items: center;
+}
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 30px;
+}
+.page-title {
+  margin: 0 0 4px 0;
+  font-size: 28px;
+}
+.page-subtitle {
+  margin: 0 0 24px 0;
+  color: var(--muted);
+}
+.idea-description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.idea-votes {
+  color: var(--muted);
+}
+.vote-count {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-right: 6px;
+}
+.details-center {
+  max-width: 780px;
+}
+
+.details-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-top: 12px;
+}
+.details-meta-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .details-center {
+    width: 780px;
+  }
+
+  .details-meta-grid{
+    text-align: center;
+    margin-top: 45px;
+
+  }
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--link);
+  text-decoration: none;
+}
+.back-link .icon {
+  margin-right: 6px;
+}
+
+

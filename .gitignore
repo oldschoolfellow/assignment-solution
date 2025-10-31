@@ -1,0 +1,45 @@
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+frontend/build/
+backend/dist/
+**/dist/
+**/build/
+
+# Dependency locks (optional; comment out if using)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Logs & coverage
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+coverage/
+**/coverage/
+
+# Environment files
+.env
+.env.*
+backend/.env.local
+frontend/.env.local
+
+# IDE/editor
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Docker
+**/tmp/
+**/.docker-volume/
+
+# Misc
+*.tgz
+*.tsbuildinfo

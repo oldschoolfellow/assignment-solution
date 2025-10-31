@@ -1,0 +1,51 @@
+.App {
+  text-align: center;
+}
+
+.App:root, :root {
+  --bg: #0e1117;
+  --text-primary: #e6edf3;
+  --text-secondary: #c9d1d9;
+  --muted: #8b949e;
+  --card-bg: #161b22;
+  --border: #30363d;
+  --accent-green: #7ee787;
+  --button-bg: #238636;
+  --button-border: #2ea043;
+  --link: #58a6ff;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
